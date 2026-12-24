@@ -149,6 +149,8 @@ footer img{height:24px}
   .msg{grid-template-columns:1fr}
   .sources{grid-template-columns:1fr}
   #stateBars{grid-template-columns:1fr !important}
+  #liveSignals{grid-template-columns:1fr !important}
+  .ranges button{font-size:12.5px;padding:10px 4px}
   .bar .t span:first-child{white-space:normal;overflow:visible;text-overflow:clip}
   .tablewrap.desktoponly{display:none}
   .lpcards{display:flex;flex-direction:column;gap:10px}
@@ -158,6 +160,16 @@ footer img{height:24px}
   .lpcard dt{color:var(--muted)}
   .lpcard dd{margin:0;font-weight:600;text-align:right}
 }
+
+.ranges{grid-template-columns:repeat(3,1fr)}
+.wintoggle{display:inline-flex;gap:6px;background:#121010;border:1px solid #3a3333;border-radius:12px;padding:4px}
+.wintoggle button{font-family:inherit;cursor:pointer;border:0;background:transparent;color:#e9e1dc;border-radius:9px;padding:7px 12px;font-weight:600;font-size:13px}
+.wintoggle button[aria-pressed=true]{background:linear-gradient(90deg,#ff5a13,#e8302c);color:#fff}
+.wintoggle button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.liveband{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.liveband .t{font-size:13px;color:var(--muted)}
+.liveband .t b{color:var(--cream);font-weight:600}
+.hist{border-left:3px solid #4a3a1a}
 </style>
 </head>
 <body>
@@ -185,10 +197,10 @@ footer img{height:24px}
     </div>
     <div class="rangecard">
       <div class="lbl">View</div>
-      <div class="ranges" role="group" aria-label="Date range">
-        <button type="button" data-range="clarity" aria-pressed="true">Clarity readings</button>
+      <div class="ranges" role="group" aria-label="View">
+        <button type="button" data-range="live" aria-pressed="true">Live Clarity</button>
+        <button type="button" data-range="baseline" aria-pressed="false">Dec 16 to 17 baseline</button>
         <button type="button" data-range="clicks" aria-pressed="false">Your clicks, Dec 16</button>
-        <button type="button" data-range="all" aria-pressed="false">All recorded</button>
       </div>
       <p class="note" id="rangeNote"></p>
     </div>
@@ -197,16 +209,23 @@ footer img{height:24px}
 
 <main class="wrap">
   <section style="margin-top:0" aria-label="Key numbers">
+    <div class="liveband" id="liveBand">
+      <div class="t">Microsoft Clarity export pulled <b id="pulledAt"></b></div>
+      <div class="wintoggle" role="group" aria-label="Clarity window">
+        <button type="button" data-win="last24h" aria-pressed="true">Last 24 hours</button>
+        <button type="button" data-win="last3Days" aria-pressed="false">Last 3 days</button>
+      </div>
+    </div>
     <div class="kpis" id="kpis"></div>
   </section>
 
   <section id="secTrend">
-    <div class="h2row"><h2 id="trendTitle">Daily trend</h2><span class="src" id="trendSrc"></span></div>
+    <div class="h2row"><h2 id="trendTitle">Landing page comparison</h2><span class="src" id="trendSrc"></span></div>
     <div class="grid2">
       <div class="card">
         <h3 id="chartATitle"></h3>
         <p class="sub" id="chartASub"></p>
-        <div class="chartbox"><canvas id="chartA" aria-label="Trend chart"></canvas></div>
+        <div class="chartbox"><canvas id="chartA" aria-label="Chart"></canvas></div>
       </div>
       <div class="card">
         <h3>From visit to lead to client</h3>
@@ -216,19 +235,46 @@ footer img{height:24px}
     </div>
   </section>
 
-  <section>
-    <div class="h2row"><h2>Landing pages</h2><span class="src">Microsoft Clarity, campaign 263728</span></div>
+  <section id="secLiveLP">
+    <div class="h2row"><h2>Landing pages, live Clarity</h2><span class="src" id="liveLpSrc"></span></div>
     <div class="card">
       <div class="tablewrap desktoponly">
-        <table id="lpTable">
+        <table id="liveTable">
           <thead><tr>
-            <th>Landing page</th><th>Unique users, last 3 days</th><th>Unique users, Dec 16</th><th>Unique users, Dec 17</th><th>Sessions, Dec 17</th><th>Pages per session</th><th>Leads</th>
+            <th>Landing page</th><th>Window</th><th>Sessions</th><th>Unique users</th><th>Bot sessions excluded</th><th>Pages per session</th><th>Avg scroll depth</th><th>Active time</th>
           </tr></thead>
           <tbody></tbody>
         </table>
       </div>
-      <div class="lpcards" id="lpCards"></div>
-      <p class="sub" style="margin:14px 0 0" id="lpNote"></p>
+      <div class="lpcards" id="liveCards"></div>
+      <p class="sub" style="margin:14px 0 0">Sessions and unique users are counted by Clarity for each landing page URL with campaignId=263728. Active time is the average active time per session in seconds, as Clarity reports it.</p>
+    </div>
+  </section>
+
+  <section id="secLiveSig">
+    <div class="h2row"><h2>Clarity behaviour signals, live</h2><span class="src" id="liveSigSrc"></span></div>
+    <div class="split3" id="liveSignals" style="grid-template-columns:1fr 1fr"></div>
+  </section>
+
+  <section id="secHist" class="hist" style="padding-left:14px">
+    <div class="h2row"><h2>Dec 16 to 17 baseline</h2><span class="src">Clarity readings shared in the partner group, Dec 17</span></div>
+    <div class="kpis" id="histKpis" style="margin-bottom:14px"></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Unique users on bingetime.vip/trial2, Dec 16 and 17</h3>
+        <p class="sub">Dec 16 full day and Dec 17 up to about 21:46 (UTC+8), as read in Clarity.</p>
+        <div class="chartbox short"><canvas id="chartHist" aria-label="Baseline chart"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Baseline landing pages</h3>
+        <p class="sub" id="histLpNote"></p>
+        <div class="lpcards" id="histLp" style="display:flex"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>Baseline behaviour signals, bingetime trial page, Dec 17</h3>
+      <p class="sub">From the Clarity Overview filtered to Visited URL exactly bingetime.vip/trial2?campaignId=263728 for Dec 17.</p>
+      <div class="signals" id="histSignals"></div>
     </div>
   </section>
 
@@ -243,14 +289,6 @@ footer img{height:24px}
       <h3>Top US states on your clicks</h3>
       <p class="sub" id="stateSub"></p>
       <div class="bars" id="stateBars" style="display:grid;grid-template-columns:1fr 1fr;gap:11px 28px"></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="h2row"><h2>Clarity behaviour signals</h2><span class="src" id="sigSrc"></span></div>
-    <div class="card">
-      <div class="signals" id="signals"></div>
-      <p class="sub" style="margin:14px 0 0">Taken from the Clarity Overview filtered to Visited URL exactly bingetime.vip/trial2?campaignId=263728 for Dec 17. Scroll depth and engagement time were not readable in that view, so they are not shown.</p>
     </div>
   </section>
 
@@ -286,43 +324,55 @@ footer img{height:24px}
   var pct = function(a,b){ if (!b) return ''; var v = a / b * 100; return (v > 0 && v < 0.1) ? '<0.1%' : v.toFixed(1) + '%'; };
   var charts = {};
   var D = null;
-  var current = 'clarity';
-
-  var css = getComputedStyle(document.documentElement);
+  var current = 'live';
+  var win = 'last24h';
+  var winName = { last24h: 'Last 24 hours', last3Days: 'Last 3 days' };
   Chart.defaults.font.family = 'Poppins, system-ui, sans-serif';
   Chart.defaults.color = '#b3aaa5';
 
   function kpi(k, v, s, cls){ return '<div class="kpi ' + (cls||'') + '"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="s">' + s + '</div></div>'; }
+  function shortUrl(u){ return u.replace(/^https?:\/\//, '').replace('/', '/<wbr>').replace('?', '?<wbr>'); }
+  function liveRows(w){
+    var L = D.clarityLive; if (!L) return [];
+    var out = [];
+    Object.keys(L[w] || {}).forEach(function(k){ (L[w][k].landingPages || []).forEach(function(r){ out.push(r); }); });
+    var order = function(r){ return r.url.indexOf('onthego.cc') >= 0 ? 0 : 1; };
+    return out.sort(function(a,b){ return order(a) - order(b); });
+  }
+  function findLp(rows, host){ for (var i = 0; i < rows.length; i++) if (rows[i].url.indexOf(host) >= 0) return rows[i]; return null; }
+  function sum(rows, key){ var s = 0, any = false; rows.forEach(function(r){ if (r[key] !== null && r[key] !== undefined) { s += r[key]; any = true; } }); return any ? s : null; }
 
   function renderKpis(){
-    var c = D.clarityReadings, x = D.clickExport, l = D.leads, live = D.clarityLive;
+    var x = D.clickExport, l = D.leads, c = D.clarityReadings;
     var html = '';
+    document.getElementById('liveBand').style.display = current === 'live' ? '' : 'none';
     if (current === 'clicks') {
       html += kpi('Clicks sent', fmt(x.clicks), 'Dec 16, from your click export', 'wide');
       html += kpi('Unique IP addresses', fmt(x.uniqueIps), 'Dec 16, distinct IPs in your export');
       html += kpi('Mobile share', pct(x.device.mobile, x.clicks), fmt(x.device.mobile) + ' of ' + fmt(x.clicks) + ' clicks');
       html += kpi('US share', pct(x.country.US, x.clicks), fmt(x.country.US) + ' of ' + fmt(x.clicks) + ' clicks');
       html += kpi('Leads, all time', fmt(l.leadsAllTime), 'CRM, as of ' + l.asOf, 'lime');
-    } else {
-      var lp3 = c.last3Days[0];
-      var today = c.screenshotToday;
-      var sessions = today.sessions, users3 = lp3.uniqueUsers;
-      var leadTxt = 'CRM, as of ' + l.asOf;
-      if (live && live.landingPages && live.landingPages.length) {
-        var s = 0, any = false;
-        live.landingPages.forEach(function(r){ if (r.sessions !== null && r.sessions !== undefined) { s += r.sessions; any = true; } });
-        if (any) sessions = s;
-      }
-      html += kpi('Unique users, onthego.cc page', fmt(users3), 'Last 3 days to Dec 17, Clarity', 'wide');
-      html += kpi('Unique users, bingetime trial page', fmt(today.uniqueUsers), 'Dec 17 up to about 21:46, Clarity');
-      html += kpi('Sessions, bingetime trial page', fmt(sessions), fmt(today.botSessionsExcluded) + ' bot sessions excluded by Clarity');
-      html += kpi('Leads, all time', fmt(l.leadsAllTime), leadTxt, 'lime');
+    } else if (current === 'baseline') {
+      var t = c.screenshotToday;
+      html += kpi('Unique users, onthego.cc page', fmt(c.last3Days[0].uniqueUsers), 'Last 3 days to Dec 17, Clarity', 'wide');
+      html += kpi('Unique users, bingetime trial page', fmt(t.uniqueUsers), 'Dec 17 up to about 21:46, Clarity');
+      html += kpi('Sessions, bingetime trial page', fmt(t.sessions), fmt(t.botSessionsExcluded) + ' bot sessions excluded by Clarity');
+      html += kpi('Leads, all time', fmt(l.leadsAllTime), 'CRM, as of ' + l.asOf, 'lime');
       html += kpi('Paid conversions', fmt(l.convertedToClients), 'Leads that became clients: ' + pct(l.convertedToClients, l.leadsAllTime), 'lime');
+    } else {
+      var rows = liveRows(win);
+      var o = findLp(rows, 'onthego.cc'), b = findLp(rows, 'bingetime.vip');
+      var wn = winName[win].toLowerCase();
+      html += kpi('Sessions, both landing pages', fmt(sum(rows, 'sessions')), winName[win] + ', Clarity', 'wide');
+      html += kpi('Unique users, onthego.cc page', o ? fmt(o.uniqueUsers) : 'Not recorded', (o ? fmt(o.sessions) + ' sessions, ' : '') + wn);
+      html += kpi('Unique users, bingetime trial page', b ? fmt(b.uniqueUsers) : 'Not recorded', (b ? fmt(b.sessions) + ' sessions, ' : '') + wn);
+      html += kpi('Leads, all time', fmt(l.leadsAllTime), 'CRM, as of ' + l.asOf + '. No newer lead count yet.', 'lime');
+      html += kpi('Paid conversions', fmt(l.convertedToClients), 'Leads that became clients, as of ' + l.asOf, 'lime');
     }
     document.getElementById('kpis').innerHTML = html;
   }
 
-  function destroyCharts(){ Object.keys(charts).forEach(function(k){ charts[k].destroy(); delete charts[k]; }); }
+  function destroyCharts(){ Object.keys(charts).forEach(function(k){ if (k === 'h') return; charts[k].destroy(); delete charts[k]; }); }
 
   function renderTrend(){
     destroyCharts();
@@ -334,30 +384,40 @@ footer img{height:24px}
       document.getElementById('chartATitle').textContent = 'Clicks and unique IPs by hour';
       document.getElementById('chartASub').textContent = 'Hours as recorded in your export. First click ' + x.firstClick.slice(11,16) + ', last click ' + x.lastClick.slice(11,16) + '.';
       var labels = x.hourly.map(function(h){ return (h.hour < 10 ? '0' : '') + h.hour + ':00'; });
-      charts.a = new Chart(ctx, {
-        type: 'bar',
+      charts.a = new Chart(ctx, { type: 'bar',
         data: { labels: labels, datasets: [
           { label: 'Clicks', data: x.hourly.map(function(h){ return h.clicks; }), backgroundColor: 'rgba(255,90,19,.85)', borderRadius: 5, maxBarThickness: 18 },
           { label: 'Unique IPs', data: x.hourly.map(function(h){ return h.uniqueIps; }), type: 'line', borderColor: '#b0e252', backgroundColor: '#b0e252', tension: .3, pointRadius: 2, borderWidth: 2 }
         ]},
         options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
           plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } },
-          scales: { x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 8 } }, y: { grid: { color: '#262121' }, beginAtZero: true } } }
-      });
-    } else {
-      document.getElementById('trendTitle').textContent = 'Daily trend';
-      document.getElementById('trendSrc').textContent = 'Microsoft Clarity, campaign 263728';
+          scales: { x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 8 } }, y: { grid: { color: '#262121' }, beginAtZero: true } } } });
+    } else if (current === 'baseline') {
+      document.getElementById('trendTitle').textContent = 'Baseline daily trend';
+      document.getElementById('trendSrc').textContent = 'Microsoft Clarity, campaign 263728, Dec 16 and 17';
       document.getElementById('chartATitle').textContent = 'Unique users on bingetime.vip/trial2';
-      document.getElementById('chartASub').textContent = 'Dec 16 full day and Dec 17 up to about 21:46 (UTC+8), as read in Clarity. Leads are shown in the panel beside this chart because the CRM count is all time, not daily.';
-      charts.a = new Chart(ctx, {
-        type: 'bar',
+      document.getElementById('chartASub').textContent = 'Dec 16 full day and Dec 17 up to about 21:46 (UTC+8), as read in Clarity.';
+      charts.a = new Chart(ctx, { type: 'bar',
         data: { labels: c.daily.map(function(d){ return d.label; }), datasets: [
-          { label: 'Unique users', data: c.daily.map(function(d){ return d.uniqueUsers; }), backgroundColor: ['rgba(255,90,19,.9)','rgba(221,21,69,.9)'], borderRadius: 8, maxBarThickness: 90 }
-        ]},
-        options: { responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { display: false }, tooltip: { callbacks: { label: function(t){ return 'Unique users: ' + fmt(t.parsed.y); } } } },
-          scales: { x: { grid: { display: false } }, y: { grid: { color: '#262121' }, beginAtZero: true } } }
+          { label: 'Unique users', data: c.daily.map(function(d){ return d.uniqueUsers; }), backgroundColor: ['rgba(255,90,19,.9)','rgba(221,21,69,.9)'], borderRadius: 8, maxBarThickness: 90 } ]},
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+          scales: { x: { grid: { display: false } }, y: { grid: { color: '#262121' }, beginAtZero: true } } } });
+    } else {
+      var r24 = liveRows('last24h'), r3 = liveRows('last3Days');
+      var names = [['onthego.cc', 'onthego.cc page'], ['bingetime.vip', 'bingetime trial page']];
+      document.getElementById('trendTitle').textContent = 'Live traffic by landing page';
+      document.getElementById('trendSrc').textContent = 'Microsoft Clarity export, campaign 263728';
+      document.getElementById('chartATitle').textContent = 'Sessions and unique users per landing page';
+      document.getElementById('chartASub').textContent = 'Last 24 hours compared with the last 3 days, pulled ' + D.clarityLive.pulledAtLabel + '. Clarity exports cover rolling windows, not calendar days.';
+      var ds = [];
+      [['Sessions', 'sessions', r24, 'rgba(255,90,19,.9)'], ['Unique users', 'uniqueUsers', r24, 'rgba(255,160,90,.75)'],
+       ['Sessions', 'sessions', r3, 'rgba(221,21,69,.9)'], ['Unique users', 'uniqueUsers', r3, 'rgba(176,226,82,.8)']].forEach(function(cfg, i){
+        var wlab = i < 2 ? 'last 24 hours' : 'last 3 days';
+        ds.push({ label: cfg[0] + ', ' + wlab, data: names.map(function(n){ var r = findLp(cfg[2], n[0]); return r ? r[cfg[1]] : null; }), backgroundColor: cfg[3], borderRadius: 6, maxBarThickness: 46 });
       });
+      charts.a = new Chart(ctx, { type: 'bar', data: { labels: names.map(function(n){ return n[1]; }), datasets: ds },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } },
+          scales: { x: { grid: { display: false } }, y: { grid: { color: '#262121' }, beginAtZero: true } } } });
     }
     var l = D.leads;
     document.getElementById('funnelSub').textContent = l.source;
@@ -367,26 +427,88 @@ footer img{height:24px}
       '<div class="step"><div class="k">Lead to client rate</div><div class="v">' + pct(l.convertedToClients, l.leadsAllTime) + '</div><div class="s">' + fmt(l.convertedToClients) + ' of ' + fmt(l.leadsAllTime) + ' leads</div></div>';
   }
 
-  function renderLP(){
-    var c = D.clarityReadings, t = c.screenshotToday;
-    var rows = [
-      { url: 'onthego.cc/?campaignId=263728', name: 'On The Go home page', u3: c.last3Days[0].uniqueUsers, d16: null, d17: null, ses: null, pps: null },
-      { url: 'bingetime.vip/trial2?campaignId=263728', name: 'Free trial landing page', u3: null, d16: c.daily[0].uniqueUsers, d17: c.daily[1].uniqueUsers, ses: t.sessions, pps: t.pagesPerSession }
+  function cell(v, f){ return v === null || v === undefined ? '<span class="na">Not recorded</span>' : (f ? f(v) : fmt(v)); }
+
+  function renderLiveLP(){
+    var body = '', cards = '';
+    ['last24h', 'last3Days'].forEach(function(w){
+      liveRows(w).forEach(function(r){
+        body += '<tr><td class="lp">' + shortUrl(r.url) + '</td><td>' + winName[w] + '</td><td>' + cell(r.sessions) + '</td><td>' + cell(r.uniqueUsers) + '</td><td>' + cell(r.botSessionsExcluded) + '</td><td>' + cell(r.pagesPerSession, function(v){ return v.toFixed(2); }) + '</td><td>' + cell(r.avgScrollDepth, function(v){ return Number(v).toFixed(1) + '%'; }) + '</td><td>' + cell(r.activeTimeSec, function(v){ return v + ' s'; }) + '</td></tr>';
+        cards += '<div class="lpcard"><div class="u">' + shortUrl(r.url) + '</div><dl>' +
+          '<dt>Window</dt><dd>' + winName[w] + '</dd>' +
+          '<dt>Sessions</dt><dd>' + cell(r.sessions) + '</dd>' +
+          '<dt>Unique users</dt><dd>' + cell(r.uniqueUsers) + '</dd>' +
+          '<dt>Bot sessions excluded</dt><dd>' + cell(r.botSessionsExcluded) + '</dd>' +
+          '<dt>Pages per session</dt><dd>' + cell(r.pagesPerSession, function(v){ return v.toFixed(2); }) + '</dd>' +
+          '<dt>Avg scroll depth</dt><dd>' + cell(r.avgScrollDepth, function(v){ return Number(v).toFixed(1) + '%'; }) + '</dd>' +
+          '<dt>Active time</dt><dd>' + cell(r.activeTimeSec, function(v){ return v + ' s'; }) + '</dd></dl></div>';
+      });
+    });
+    document.querySelector('#liveTable tbody').innerHTML = body;
+    document.getElementById('liveCards').innerHTML = cards;
+    document.getElementById('liveLpSrc').textContent = 'Pulled ' + D.clarityLive.pulledAtLabel;
+  }
+
+  function sigItems(r){
+    var s = function(x, d){ return x ? Number(x.pct).toFixed(d === undefined ? 2 : d) + '%' : null; };
+    var ss = function(x){ return x ? fmt(x.sessions) + (x.sessions === 1 ? ' session' : ' sessions') : ''; };
+    return [
+      ['Dead clicks', s(r.deadClicks), ss(r.deadClicks)],
+      ['Rage clicks', s(r.rageClicks), ss(r.rageClicks)],
+      ['Quick backs', s(r.quickBacks), ss(r.quickBacks)],
+      ['Excessive scrolling', s(r.excessiveScroll), ss(r.excessiveScroll)],
+      ['Script errors', s(r.scriptErrors), ss(r.scriptErrors)],
+      ['Avg scroll depth', r.avgScrollDepth === null || r.avgScrollDepth === undefined ? null : Number(r.avgScrollDepth).toFixed(1) + '%', 'of page'],
+      ['Pages per session', r.pagesPerSession === null || r.pagesPerSession === undefined ? null : r.pagesPerSession.toFixed(2), 'average'],
+      ['Active time', r.activeTimeSec === null || r.activeTimeSec === undefined ? null : r.activeTimeSec + ' s', 'per session']
     ];
-    var cell = function(v, f){ return v === null ? '<span class="na">Not recorded</span>' : (f ? f(v) : fmt(v)); };
-    document.querySelector('#lpTable tbody').innerHTML = rows.map(function(r){
-      return '<tr><td class="lp">' + r.url.replace('/', '/<wbr>').replace('?', '?<wbr>') + '<small>' + r.name + '</small></td><td>' + cell(r.u3) + '</td><td>' + cell(r.d16) + '</td><td>' + cell(r.d17) + '</td><td>' + cell(r.ses) + '</td><td>' + cell(r.pps, function(v){ return v.toFixed(2); }) + '</td><td><span class="na">Not split by page</span></td></tr>';
-    }).join('');
-    document.getElementById('lpCards').innerHTML = rows.map(function(r){
-      return '<div class="lpcard"><div class="u">' + r.url.replace('/', '/<wbr>').replace('?', '?<wbr>') + '</div><dl>' +
-        '<dt>Unique users, last 3 days</dt><dd>' + cell(r.u3) + '</dd>' +
-        '<dt>Unique users, Dec 16</dt><dd>' + cell(r.d16) + '</dd>' +
-        '<dt>Unique users, Dec 17</dt><dd>' + cell(r.d17) + '</dd>' +
-        '<dt>Sessions, Dec 17</dt><dd>' + cell(r.ses) + '</dd>' +
-        '<dt>Pages per session</dt><dd>' + cell(r.pps, function(v){ return v.toFixed(2); }) + '</dd>' +
-        '<dt>Leads</dt><dd><span class="na">Not split by page</span></dd></dl></div>';
-    }).join('');
-    document.getElementById('lpNote').textContent = 'Readings as of ' + c.asOf + '. "Not recorded" means that figure was not captured for that page in the saved Clarity readings. The ' + D.leads.leadsAllTime + ' leads are counted for campaign 263728 as a whole.';
+  }
+
+  function renderLiveSignals(){
+    var html = '';
+    liveRows(win).forEach(function(r){
+      html += '<div class="card"><h3>' + r.url.replace(/^https?:\/\//, '') + '</h3><p class="sub">' + winName[win] + ', ' + fmt(r.sessions) + ' sessions</p><div class="signals" style="grid-template-columns:1fr 1fr">';
+      sigItems(r).forEach(function(i){
+        if (i[1] === null) return;
+        html += '<div class="sig"><div class="k">' + i[0] + '</div><div class="v">' + i[1] + '</div><div class="s">' + i[2] + '</div></div>';
+      });
+      html += '</div></div>';
+    });
+    var missing = liveRows(win).length === 0;
+    document.getElementById('liveSignals').innerHTML = missing ? '<div class="card"><p class="sub">No Clarity rows for campaign 263728 in this window.</p></div>' : html;
+    document.getElementById('liveSigSrc').textContent = winName[win] + ', pulled ' + D.clarityLive.pulledAtLabel;
+  }
+
+  function renderHistory(){
+    var c = D.clarityReadings, t = c.screenshotToday;
+    document.getElementById('histKpis').innerHTML =
+      kpi('Unique users, onthego.cc page', fmt(c.last3Days[0].uniqueUsers), 'Last 3 days to Dec 17', 'wide') +
+      kpi('Unique users, bingetime trial page', fmt(c.daily[0].uniqueUsers), 'Dec 16') +
+      kpi('Unique users, bingetime trial page', fmt(t.uniqueUsers), 'Dec 17, partial day') +
+      kpi('Sessions, bingetime trial page', fmt(t.sessions), 'Dec 17, ' + fmt(t.botSessionsExcluded) + ' bot sessions excluded') +
+      kpi('New user sessions', t.newUserSessionsPct.toFixed(2) + '%', fmt(t.newUserSessions) + ' sessions, Dec 17');
+    charts.h = new Chart(document.getElementById('chartHist'), { type: 'bar',
+      data: { labels: c.daily.map(function(d){ return d.label; }), datasets: [{ label: 'Unique users', data: c.daily.map(function(d){ return d.uniqueUsers; }), backgroundColor: ['rgba(255,90,19,.9)','rgba(221,21,69,.9)'], borderRadius: 8, maxBarThickness: 90 }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { grid: { color: '#262121' }, beginAtZero: true } } } });
+    document.getElementById('histLp').innerHTML =
+      '<div class="lpcard"><div class="u">onthego.cc/?<wbr>campaignId=263728</div><dl><dt>Unique users, last 3 days to Dec 17</dt><dd>' + fmt(c.last3Days[0].uniqueUsers) + '</dd></dl></div>' +
+      '<div class="lpcard"><div class="u">bingetime.vip/trial2?<wbr>campaignId=263728</div><dl>' +
+      '<dt>Unique users, Dec 16</dt><dd>' + fmt(c.daily[0].uniqueUsers) + '</dd>' +
+      '<dt>Unique users, Dec 17</dt><dd>' + fmt(c.daily[1].uniqueUsers) + '</dd>' +
+      '<dt>Sessions, Dec 17</dt><dd>' + fmt(t.sessions) + '</dd>' +
+      '<dt>Pages per session, Dec 17</dt><dd>' + t.pagesPerSession.toFixed(2) + '</dd></dl></div>';
+    document.getElementById('histLpNote').textContent = 'Readings as of ' + c.asOf + '. The ' + D.leads.leadsAllTime + ' leads are counted for campaign 263728 as a whole.';
+    var items = [
+      ['New user sessions', t.newUserSessionsPct.toFixed(2) + '%', fmt(t.newUserSessions) + ' sessions'],
+      ['Returning user sessions', t.returningUserSessionsPct.toFixed(2) + '%', fmt(t.returningUserSessions) + ' sessions'],
+      ['Dead clicks', t.deadClicksPct.toFixed(2) + '%', fmt(t.deadClicksSessions) + ' sessions'],
+      ['Rage clicks', t.rageClicksPct.toFixed(0) + '%', fmt(t.rageClicksSessions) + ' sessions'],
+      ['Excessive scrolling', t.excessiveScrollPct.toFixed(0) + '%', 'of sessions'],
+      ['Pages per session', t.pagesPerSession.toFixed(2), 'average'],
+      ['Sessions', fmt(t.sessions), fmt(t.botSessionsExcluded) + ' bot sessions excluded'],
+      ['Unique users', fmt(t.uniqueUsers), 'Dec 17, partial day']
+    ];
+    document.getElementById('histSignals').innerHTML = items.map(function(i){ return '<div class="sig"><div class="k">' + i[0] + '</div><div class="v">' + i[1] + '</div><div class="s">' + i[2] + '</div></div>'; }).join('');
   }
 
   function bars(el, items, total, alt, labelMap){
@@ -416,49 +538,26 @@ footer img{height:24px}
     document.getElementById('stateSub').textContent = 'Top 10 of ' + x.statesCount + ' regions, share of all ' + fmt(x.clicks) + ' clicks.';
   }
 
-  function renderSignals(){
-    var t = D.clarityReadings.screenshotToday;
-    var live = D.clarityLive;
-    document.getElementById('sigSrc').textContent = 'Clarity, bingetime trial page, Dec 17';
-    var items = [
-      ['New user sessions', t.newUserSessionsPct.toFixed(2) + '%', fmt(t.newUserSessions) + ' sessions'],
-      ['Returning user sessions', t.returningUserSessionsPct.toFixed(2) + '%', fmt(t.returningUserSessions) + ' sessions'],
-      ['Dead clicks', t.deadClicksPct.toFixed(2) + '%', fmt(t.deadClicksSessions) + ' sessions'],
-      ['Rage clicks', t.rageClicksPct.toFixed(0) + '%', fmt(t.rageClicksSessions) + ' sessions'],
-      ['Excessive scrolling', t.excessiveScrollPct.toFixed(0) + '%', 'of sessions'],
-      ['Pages per session', t.pagesPerSession.toFixed(2), 'average'],
-      ['Sessions', fmt(t.sessions), fmt(t.botSessionsExcluded) + ' bot sessions excluded'],
-      ['Unique users', fmt(t.uniqueUsers), 'Dec 17, partial day']
-    ];
-    if (live && live.landingPages) {
-      live.landingPages.forEach(function(r){
-        if (r.url.indexOf('bingetime') >= 0 && r.avgScrollDepth !== null && r.avgScrollDepth !== undefined) items.push(['Average scroll depth', Number(r.avgScrollDepth).toFixed(1) + '%', live.window]);
-      });
-    }
-    document.getElementById('signals').innerHTML = items.map(function(i){
-      return '<div class="sig"><div class="k">' + i[0] + '</div><div class="v">' + i[1] + '</div><div class="s">' + i[2] + '</div></div>';
-    }).join('');
-  }
-
   function renderMessenger(){
     var m = D.messenger;
-    document.getElementById('msgStatus').textContent = m.status + ', as of ' + m.asOf;
+    document.getElementById('msgStatus').textContent = m.status;
     document.getElementById('msgTimeline').innerHTML = m.notes.map(function(n){ return '<li><b>' + n.date + '</b><span>' + n.text + '</span></li>'; }).join('');
   }
 
   function renderSources(){
-    var live = D.clarityLive;
-    var clarityLine = live ? 'Live Clarity export for the last 3 days, pulled ' + live.pulledAt.replace('T',' ') + ' (UTC+8).' : 'Saved Clarity readings for campaign 263728 from Dec 17, 2026. These are the latest saved readings for your campaign.';
+    var L = D.clarityLive;
     document.getElementById('sources').innerHTML =
-      '<div class="source"><b>Microsoft Clarity</b>' + clarityLine + ' Unique users, sessions, pages per session and behaviour signals for your landing pages.</div>' +
+      '<div class="source"><b>Microsoft Clarity, live</b>Clarity export for your two landing pages, last 24 hours and last 3 days, pulled ' + L.pulledAtLabel + '. Sessions, unique users, pages per session, scroll depth and behaviour signals.</div>' +
+      '<div class="source"><b>Microsoft Clarity, Dec 16 to 17 baseline</b>Readings for campaign 263728 shared by the On The Go team in the partner group on Dec 17, 2026, plus the Clarity screenshot from that day.</div>' +
       '<div class="source"><b>Your click export</b>The click file you shared on Dec 17, 2026 for Dec 16: ' + fmt(D.clickExport.clicks) + ' clicks and ' + fmt(D.clickExport.uniqueIps) + ' unique IP addresses. Used for referrers, devices, countries and hourly clicks. No IP addresses are shown on this page.</div>' +
       '<div class="source"><b>CRM leads</b>' + D.leads.source + '</div>';
+    document.getElementById('sources').style.gridTemplateColumns = '';
   }
 
   var notes = {
-    clarity: 'Clarity readings for your landing pages, Dec 16 and Dec 17, 2026.',
-    clicks: 'Your own click export for Dec 16, 2026, with hourly clicks, referrers, devices and countries.',
-    all: 'Every recorded reading for campaign 263728: Clarity on Dec 16 and 17, your Dec 16 click export, and CRM leads as of Dec 17.'
+    live: 'Live Microsoft Clarity data for your landing pages through Dec 24, 2026.',
+    baseline: 'Clarity readings for your landing pages on Dec 16 and Dec 17, 2026.',
+    clicks: 'Your own click export for Dec 16, 2026, with hourly clicks, referrers, devices and countries.'
   };
 
   function setRange(r){
@@ -468,15 +567,24 @@ footer img{height:24px}
     renderKpis();
     renderTrend();
   }
+  function setWin(w){
+    win = w;
+    document.querySelectorAll('.wintoggle button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.win === w ? 'true' : 'false'); });
+    renderKpis();
+    renderLiveSignals();
+  }
 
   fetch('data/dashboard_data.json', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d){
     D = d;
     document.getElementById('updated').textContent = d.generatedAtLabel;
+    document.getElementById('pulledAt').textContent = d.clarityLive ? d.clarityLive.pulledAtLabel : '';
     document.querySelectorAll('.ranges button').forEach(function(b){ b.addEventListener('click', function(){ setRange(b.dataset.range); }); });
-    setRange('clarity');
-    renderLP();
+    document.querySelectorAll('.wintoggle button').forEach(function(b){ b.addEventListener('click', function(){ setWin(b.dataset.win); }); });
+    renderLiveLP();
+    renderLiveSignals();
+    renderHistory();
+    setRange('live');
     renderQuality();
-    renderSignals();
     renderMessenger();
     renderSources();
     window.__dashboardReady = true;
