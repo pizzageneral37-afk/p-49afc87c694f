@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>On The Go Partner Traffic Dashboard: Ido (Campaign 263728)</title>
+<link rel="icon" href="assets/otg_logo.svg">
+<style>
+@font-face{font-family:Poppins;src:url(assets/poppins-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url(assets/poppins-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url(assets/poppins-SemiBold.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Poppins;src:url(assets/poppins-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Poppins;src:url(assets/poppins-ExtraBold.woff2) format('woff2');font-weight:800;font-display:swap}
+:root{
+  --bg:#0e0d0d; --panel:#171515; --panel2:#1e1b1b; --line:#2c2727;
+  --ink:#fbfaf4; --muted:#b3aaa5; --orange:#ff5a13; --red:#dd1545; --lime:#b0e252; --cream:#fbfaf4;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.topbar{border-bottom:1px solid var(--line);background:rgba(14,13,13,.92);position:sticky;top:0;z-index:20;backdrop-filter:blur(8px)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.brand img{height:34px;width:auto}
+.brand .sep{width:1px;height:28px;background:#3a3333}
+.brand .pt{font-weight:600;font-size:14px;color:var(--cream);white-space:nowrap}
+.updated{font-size:12.5px;color:var(--muted);text-align:right;line-height:1.35}
+.updated b{color:var(--cream);font-weight:600}
+
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(900px 380px at 88% -10%, rgba(255,90,19,.38), transparent 65%),
+  radial-gradient(700px 360px at 10% 120%, rgba(221,21,69,.30), transparent 65%),
+  linear-gradient(180deg,#151212,#0e0d0d)}
+.hero::after{content:"";position:absolute;inset:0;opacity:.18;background-image:linear-gradient(rgba(251,250,244,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(251,250,244,.08) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000,transparent 90%)}
+.hero .wrap{position:relative;z-index:1;padding-top:44px;padding-bottom:36px;display:grid;grid-template-columns:1.3fr .9fr;gap:36px;align-items:end}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#0b0a0a;border:1px solid #3a2a24;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;color:#ffe1d2}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime);display:inline-block}
+h1{font-size:44px;line-height:1.08;margin:16px 0 12px;font-weight:800;letter-spacing:-.015em}
+h1 span{background:linear-gradient(90deg,#ff5a13,#dd1545);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{margin:0;color:#d8cfca;font-size:15.5px;max-width:60ch;line-height:1.55}
+.links{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.links code{font-family:Poppins,sans-serif;font-size:12.5px;background:#0b0a0a;border:1px solid var(--line);padding:6px 10px;border-radius:8px;color:#f3e9e3;word-break:break-all}
+.rangecard{background:rgba(23,21,21,.85);border:1px solid #3a2f2b;border-radius:18px;padding:18px}
+.rangecard .lbl{font-size:13px;color:var(--muted);margin-bottom:10px;font-weight:500}
+.ranges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ranges button{font-family:inherit;cursor:pointer;border:1px solid #3a3333;background:#121010;color:#e9e1dc;border-radius:12px;padding:11px 8px;font-weight:600;font-size:13.5px;transition:background .15s,border-color .15s}
+.ranges button[aria-pressed=true]{background:linear-gradient(90deg,#ff5a13,#e8302c);border-color:transparent;color:#fff}
+.ranges button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.rangecard .note{margin:12px 0 0;font-size:12.5px;color:#c9bfba;line-height:1.5}
+
+main{padding:28px 0 56px}
+section{margin-top:34px}
+.h2row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+h2{font-size:22px;margin:0;font-weight:700;letter-spacing:-.01em}
+.h2row .src{font-size:12.5px;color:var(--muted)}
+
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.kpi{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 16px 16px;overflow:hidden;min-width:0}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--orange),var(--red))}
+.kpi.lime::before{background:var(--lime)}
+.kpi .k{font-size:13px;color:var(--muted);font-weight:500;line-height:1.35}
+.kpi .v{font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:8px;line-height:1}
+.kpi .s{font-size:12px;color:#cfc6c1;margin-top:9px;line-height:1.45}
+.kpi .v small{font-size:16px;font-weight:600;color:var(--muted);margin-left:4px}
+
+.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+.card h3{margin:0 0 4px;font-size:16px;font-weight:600}
+.card .sub{margin:0 0 14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.chartbox{position:relative;height:280px}
+.chartbox.short{height:250px}
+
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:12px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-weight:600;color:var(--muted);font-size:12.5px;background:#131111}
+tbody tr:last-child td{border-bottom:none}
+td.lp{font-weight:600}
+td.lp small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+.na{color:#8d8480}
+.lpcards{display:none}
+
+.bars{display:flex;flex-direction:column;gap:11px}
+.bar .t{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:5px}
+.bar .t span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .t b{font-weight:600}
+.bar .track{height:9px;background:#262121;border-radius:99px;overflow:hidden}
+.bar .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#ff5a13,#dd1545)}
+.bar.alt .fill{background:linear-gradient(90deg,#b0e252,#6fbf3a)}
+.split3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+.signals{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sig{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.sig .k{font-size:12.5px;color:var(--muted)}
+.sig .v{font-size:24px;font-weight:700;margin-top:4px}
+.sig .s{font-size:12px;color:#cfc6c1;margin-top:3px}
+
+.funnel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:stretch}
+.step{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.step .k{font-size:12.5px;color:var(--muted)}
+.step .v{font-size:30px;font-weight:800;margin-top:6px}
+.step .s{font-size:12px;color:#cfc6c1;margin-top:4px;line-height:1.45}
+.msg{display:grid;grid-template-columns:1fr 1.2fr;gap:14px}
+.timeline{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.timeline li{display:grid;grid-template-columns:64px 1fr;gap:10px;font-size:13.5px;line-height:1.5}
+.timeline li b{color:var(--orange);font-weight:600}
+.status{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#2a2110;color:#ffd58a;font-weight:600;font-size:13px;border:1px solid #4a3a1a}
+
+.sources{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.source{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;font-size:13px;line-height:1.55;color:#d8cfca}
+.source b{display:block;color:var(--cream);font-size:14px;margin-bottom:4px}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:12.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+footer img{height:24px}
+
+@media (max-width:1080px){
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .grid2{grid-template-columns:1fr}
+  .split3{grid-template-columns:1fr 1fr}
+  .hero .wrap{grid-template-columns:1fr;gap:22px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .topbar .wrap{height:60px}
+  .brand img{height:28px}
+  .brand .pt{display:none}
+  .brand .sep{display:none}
+  .updated{font-size:11.5px}
+  .hero .wrap{padding-top:28px;padding-bottom:24px}
+  h1{font-size:30px}
+  .hero p.lead{font-size:14px}
+  .links code{font-size:11.5px}
+  .kpis{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi{padding:14px 12px 13px}
+  .kpi .v{font-size:27px}
+  .kpi.wide{grid-column:1 / -1}
+  h2{font-size:19px}
+  .card{padding:16px 14px;border-radius:16px}
+  .chartbox{height:240px}
+  .split3{grid-template-columns:1fr}
+  .signals{grid-template-columns:1fr 1fr}
+  .funnel{grid-template-columns:1fr}
+  .msg{grid-template-columns:1fr}
+  .sources{grid-template-columns:1fr}
+  #stateBars{grid-template-columns:1fr !important}
+  .bar .t span:first-child{white-space:normal;overflow:visible;text-overflow:clip}
+  .tablewrap.desktoponly{display:none}
+  .lpcards{display:flex;flex-direction:column;gap:10px}
+  .lpcard{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .lpcard .u{font-weight:600;font-size:13.5px;overflow-wrap:anywhere}
+  .lpcard dl{display:grid;grid-template-columns:1fr auto;gap:7px 10px;margin:10px 0 0;font-size:13px}
+  .lpcard dt{color:var(--muted)}
+  .lpcard dd{margin:0;font-weight:600;text-align:right}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <img src="assets/otg_logo.svg" alt="On The Go logo">
+      <span class="sep"></span>
+      <span class="pt">Partner portal</span>
+    </div>
+    <div class="updated">Last updated<br><b id="updated">Loading</b></div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill"><i></i>Campaign 263728, partner traffic only</span>
+      <h1>Partner Traffic Dashboard: <span>Ido</span></h1>
+      <p class="lead">Visits, traffic quality and results for the traffic you send to On The Go. This page shows only campaign 263728 and your own click export. No other partner or company totals are included.</p>
+      <div class="links">
+        <code>onthego.cc/?campaignId=263728</code>
+        <code>bingetime.vip/trial2?campaignId=263728</code>
+      </div>
+    </div>
+    <div class="rangecard">
+      <div class="lbl">View</div>
+      <div class="ranges" role="group" aria-label="Date range">
+        <button type="button" data-range="clarity" aria-pressed="true">Clarity readings</button>
+        <button type="button" data-range="clicks" aria-pressed="false">Your clicks, Dec 16</button>
+        <button type="button" data-range="all" aria-pressed="false">All recorded</button>
+      </div>
+      <p class="note" id="rangeNote"></p>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section style="margin-top:0" aria-label="Key numbers">
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section id="secTrend">
+    <div class="h2row"><h2 id="trendTitle">Daily trend</h2><span class="src" id="trendSrc"></span></div>
+    <div class="grid2">
+      <div class="card">
+        <h3 id="chartATitle"></h3>
+        <p class="sub" id="chartASub"></p>
+        <div class="chartbox"><canvas id="chartA" aria-label="Trend chart"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>From visit to lead to client</h3>
+        <p class="sub" id="funnelSub"></p>
+        <div class="funnel" id="funnel"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="h2row"><h2>Landing pages</h2><span class="src">Microsoft Clarity, campaign 263728</span></div>
+    <div class="card">
+      <div class="tablewrap desktoponly">
+        <table id="lpTable">
+          <thead><tr>
+            <th>Landing page</th><th>Unique users, last 3 days</th><th>Unique users, Dec 16</th><th>Unique users, Dec 17</th><th>Sessions, Dec 17</th><th>Pages per session</th><th>Leads</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="lpcards" id="lpCards"></div>
+      <p class="sub" style="margin:14px 0 0" id="lpNote"></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="h2row"><h2>Traffic quality</h2><span class="src">Your click export for Dec 16, 2026</span></div>
+    <div class="split3">
+      <div class="card"><h3>Referrers on your clicks</h3><p class="sub" id="refSub"></p><div class="bars" id="refBars"></div></div>
+      <div class="card"><h3>Device split</h3><p class="sub" id="devSub"></p><div class="bars" id="devBars"></div></div>
+      <div class="card"><h3>Top countries</h3><p class="sub" id="ctySub"></p><div class="bars" id="ctyBars"></div></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h3>Top US states on your clicks</h3>
+      <p class="sub" id="stateSub"></p>
+      <div class="bars" id="stateBars" style="display:grid;grid-template-columns:1fr 1fr;gap:11px 28px"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="h2row"><h2>Clarity behaviour signals</h2><span class="src" id="sigSrc"></span></div>
+    <div class="card">
+      <div class="signals" id="signals"></div>
+      <p class="sub" style="margin:14px 0 0">Taken from the Clarity Overview filtered to Visited URL exactly bingetime.vip/trial2?campaignId=263728 for Dec 17. Scroll depth and engagement time were not readable in that view, so they are not shown.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="h2row"><h2>Messenger traffic</h2><span class="src">Direct Messenger link shared on Dec 9</span></div>
+    <div class="card msg">
+      <div>
+        <span class="status" id="msgStatus"></span>
+        <p class="sub" style="margin:14px 0 6px">Messenger link for your traffic</p>
+        <code style="font-family:Poppins,sans-serif;font-size:13px;background:#0b0a0a;border:1px solid var(--line);padding:6px 10px;border-radius:8px;display:inline-block">m.me/61552593223947</code>
+      </div>
+      <ul class="timeline" id="msgTimeline"></ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="h2row"><h2>Where these numbers come from</h2></div>
+    <div class="sources" id="sources"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/otg_logo.svg" alt="On The Go logo">
+    <span>On The Go partner reporting for campaign 263728. All times UTC+8.</span>
+  </div>
+</footer>
+
+<script src="assets/chart.umd.min.js"></script>
+<script>
+(function(){
+  var fmt = function(n){ return n === null || n === undefined ? 'Not recorded' : Number(n).toLocaleString('en-US'); };
+  var pct = function(a,b){ if (!b) return ''; var v = a / b * 100; return (v > 0 && v < 0.1) ? '<0.1%' : v.toFixed(1) + '%'; };
+  var charts = {};
+  var D = null;
+  var current = 'clarity';
+
+  var css = getComputedStyle(document.documentElement);
+  Chart.defaults.font.family = 'Poppins, system-ui, sans-serif';
+  Chart.defaults.color = '#b3aaa5';
+
+  function kpi(k, v, s, cls){ return '<div class="kpi ' + (cls||'') + '"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="s">' + s + '</div></div>'; }
+
+  function renderKpis(){
+    var c = D.clarityReadings, x = D.clickExport, l = D.leads, live = D.clarityLive;
+    var html = '';
+    if (current === 'clicks') {
+      html += kpi('Clicks sent', fmt(x.clicks), 'Dec 16, from your click export', 'wide');
+      html += kpi('Unique IP addresses', fmt(x.uniqueIps), 'Dec 16, distinct IPs in your export');
+      html += kpi('Mobile share', pct(x.device.mobile, x.clicks), fmt(x.device.mobile) + ' of ' + fmt(x.clicks) + ' clicks');
+      html += kpi('US share', pct(x.country.US, x.clicks), fmt(x.country.US) + ' of ' + fmt(x.clicks) + ' clicks');
+      html += kpi('Leads, all time', fmt(l.leadsAllTime), 'CRM, as of ' + l.asOf, 'lime');
+    } else {
+      var lp3 = c.last3Days[0];
+      var today = c.screenshotToday;
+      var sessions = today.sessions, users3 = lp3.uniqueUsers;
+      var leadTxt = 'CRM, as of ' + l.asOf;
+      if (live && live.landingPages && live.landingPages.length) {
+        var s = 0, any = false;
+        live.landingPages.forEach(function(r){ if (r.sessions !== null && r.sessions !== undefined) { s += r.sessions; any = true; } });
+        if (any) sessions = s;
+      }
+      html += kpi('Unique users, onthego.cc page', fmt(users3), 'Last 3 days to Dec 17, Clarity', 'wide');
+      html += kpi('Unique users, bingetime trial page', fmt(today.uniqueUsers), 'Dec 17 up to about 21:46, Clarity');
+      html += kpi('Sessions, bingetime trial page', fmt(sessions), fmt(today.botSessionsExcluded) + ' bot sessions excluded by Clarity');
+      html += kpi('Leads, all time', fmt(l.leadsAllTime), leadTxt, 'lime');
+      html += kpi('Paid conversions', fmt(l.convertedToClients), 'Leads that became clients: ' + pct(l.convertedToClients, l.leadsAllTime), 'lime');
+    }
+    document.getElementById('kpis').innerHTML = html;
+  }
+
+  function destroyCharts(){ Object.keys(charts).forEach(function(k){ charts[k].destroy(); delete charts[k]; }); }
+
+  function renderTrend(){
+    destroyCharts();
+    var c = D.clarityReadings, x = D.clickExport;
+    var ctx = document.getElementById('chartA');
+    if (current === 'clicks') {
+      document.getElementById('trendTitle').textContent = 'Hourly clicks on Dec 16';
+      document.getElementById('trendSrc').textContent = 'Your click export, Dec 16, 2026';
+      document.getElementById('chartATitle').textContent = 'Clicks and unique IPs by hour';
+      document.getElementById('chartASub').textContent = 'Hours as recorded in your export. First click ' + x.firstClick.slice(11,16) + ', last click ' + x.lastClick.slice(11,16) + '.';
+      var labels = x.hourly.map(function(h){ return (h.hour < 10 ? '0' : '') + h.hour + ':00'; });
+      charts.a = new Chart(ctx, {
+        type: 'bar',
+        data: { labels: labels, datasets: [
+          { label: 'Clicks', data: x.hourly.map(function(h){ return h.clicks; }), backgroundColor: 'rgba(255,90,19,.85)', borderRadius: 5, maxBarThickness: 18 },
+          { label: 'Unique IPs', data: x.hourly.map(function(h){ return h.uniqueIps; }), type: 'line', borderColor: '#b0e252', backgroundColor: '#b0e252', tension: .3, pointRadius: 2, borderWidth: 2 }
+        ]},
+        options: { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } },
+          scales: { x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 8 } }, y: { grid: { color: '#262121' }, beginAtZero: true } } }
+      });
+    } else {
+      document.getElementById('trendTitle').textContent = 'Daily trend';
+      document.getElementById('trendSrc').textContent = 'Microsoft Clarity, campaign 263728';
+      document.getElementById('chartATitle').textContent = 'Unique users on bingetime.vip/trial2';
+      document.getElementById('chartASub').textContent = 'Dec 16 full day and Dec 17 up to about 21:46 (UTC+8), as read in Clarity. Leads are shown in the panel beside this chart because the CRM count is all time, not daily.';
+      charts.a = new Chart(ctx, {
+        type: 'bar',
+        data: { labels: c.daily.map(function(d){ return d.label; }), datasets: [
+          { label: 'Unique users', data: c.daily.map(function(d){ return d.uniqueUsers; }), backgroundColor: ['rgba(255,90,19,.9)','rgba(221,21,69,.9)'], borderRadius: 8, maxBarThickness: 90 }
+        ]},
+        options: { responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false }, tooltip: { callbacks: { label: function(t){ return 'Unique users: ' + fmt(t.parsed.y); } } } },
+          scales: { x: { grid: { display: false } }, y: { grid: { color: '#262121' }, beginAtZero: true } } }
+      });
+    }
+    var l = D.leads;
+    document.getElementById('funnelSub').textContent = l.source;
+    document.getElementById('funnel').innerHTML =
+      '<div class="step"><div class="k">Leads created</div><div class="v">' + fmt(l.leadsAllTime) + '</div><div class="s">All time, as of ' + l.asOf + '</div></div>' +
+      '<div class="step"><div class="k">Converted to clients</div><div class="v">' + fmt(l.convertedToClients) + '</div><div class="s">Started a free trial</div></div>' +
+      '<div class="step"><div class="k">Lead to client rate</div><div class="v">' + pct(l.convertedToClients, l.leadsAllTime) + '</div><div class="s">' + fmt(l.convertedToClients) + ' of ' + fmt(l.leadsAllTime) + ' leads</div></div>';
+  }
+
+  function renderLP(){
+    var c = D.clarityReadings, t = c.screenshotToday;
+    var rows = [
+      { url: 'onthego.cc/?campaignId=263728', name: 'On The Go home page', u3: c.last3Days[0].uniqueUsers, d16: null, d17: null, ses: null, pps: null },
+      { url: 'bingetime.vip/trial2?campaignId=263728', name: 'Free trial landing page', u3: null, d16: c.daily[0].uniqueUsers, d17: c.daily[1].uniqueUsers, ses: t.sessions, pps: t.pagesPerSession }
+    ];
+    var cell = function(v, f){ return v === null ? '<span class="na">Not recorded</span>' : (f ? f(v) : fmt(v)); };
+    document.querySelector('#lpTable tbody').innerHTML = rows.map(function(r){
+      return '<tr><td class="lp">' + r.url.replace('/', '/<wbr>').replace('?', '?<wbr>') + '<small>' + r.name + '</small></td><td>' + cell(r.u3) + '</td><td>' + cell(r.d16) + '</td><td>' + cell(r.d17) + '</td><td>' + cell(r.ses) + '</td><td>' + cell(r.pps, function(v){ return v.toFixed(2); }) + '</td><td><span class="na">Not split by page</span></td></tr>';
+    }).join('');
+    document.getElementById('lpCards').innerHTML = rows.map(function(r){
+      return '<div class="lpcard"><div class="u">' + r.url.replace('/', '/<wbr>').replace('?', '?<wbr>') + '</div><dl>' +
+        '<dt>Unique users, last 3 days</dt><dd>' + cell(r.u3) + '</dd>' +
+        '<dt>Unique users, Dec 16</dt><dd>' + cell(r.d16) + '</dd>' +
+        '<dt>Unique users, Dec 17</dt><dd>' + cell(r.d17) + '</dd>' +
+        '<dt>Sessions, Dec 17</dt><dd>' + cell(r.ses) + '</dd>' +
+        '<dt>Pages per session</dt><dd>' + cell(r.pps, function(v){ return v.toFixed(2); }) + '</dd>' +
+        '<dt>Leads</dt><dd><span class="na">Not split by page</span></dd></dl></div>';
+    }).join('');
+    document.getElementById('lpNote').textContent = 'Readings as of ' + c.asOf + '. "Not recorded" means that figure was not captured for that page in the saved Clarity readings. The ' + D.leads.leadsAllTime + ' leads are counted for campaign 263728 as a whole.';
+  }
+
+  function bars(el, items, total, alt, labelMap){
+    var max = Math.max.apply(null, items.map(function(i){ return i[1]; }));
+    document.getElementById(el).insertAdjacentHTML('beforeend', items.map(function(i){
+      var name = labelMap && labelMap[i[0]] ? labelMap[i[0]] : i[0];
+      return '<div class="bar ' + (alt||'') + '"><div class="t"><span>' + name + '</span><b>' + fmt(i[1]) + ' (' + pct(i[1], total) + ')</b></div><div class="track"><div class="fill" style="width:' + (i[1]/max*100).toFixed(1) + '%"></div></div></div>';
+    }).join(''));
+  }
+
+  function renderQuality(){
+    var x = D.clickExport;
+    ['refBars','devBars','ctyBars','stateBars'].forEach(function(id){ document.getElementById(id).innerHTML = ''; });
+    var refs = Object.keys(x.referer).map(function(k){ return [k.replace(/^https?:\/\//,'').replace(/\/$/,''), x.referer[k]]; });
+    bars('refBars', refs, x.clicks);
+    document.getElementById('refSub').textContent = fmt(x.clicks) + ' clicks on Dec 16.';
+    var devNames = { mobile: 'Mobile', desktop: 'Desktop', tablet: 'Tablet', unknown: 'Unknown' };
+    bars('devBars', Object.keys(x.device).map(function(k){ return [k, x.device[k]]; }), x.clicks, 'alt', devNames);
+    document.getElementById('devSub').textContent = 'Mobile, desktop and tablet share of your clicks.';
+    var cty = Object.keys(x.country).map(function(k){ return [k, x.country[k]]; });
+    var top = cty.slice(0, 2);
+    var rest = cty.slice(2).reduce(function(a, b){ return a + b[1]; }, 0);
+    if (rest) top.push(['Other countries (' + (cty.length - 2) + ')', rest]);
+    bars('ctyBars', top, x.clicks, '', { US: 'United States', CA: 'Canada' });
+    document.getElementById('ctySub').textContent = cty.length + ' countries in total.';
+    bars('stateBars', x.topStates, x.clicks, 'alt');
+    document.getElementById('stateSub').textContent = 'Top 10 of ' + x.statesCount + ' regions, share of all ' + fmt(x.clicks) + ' clicks.';
+  }
+
+  function renderSignals(){
+    var t = D.clarityReadings.screenshotToday;
+    var live = D.clarityLive;
+    document.getElementById('sigSrc').textContent = 'Clarity, bingetime trial page, Dec 17';
+    var items = [
+      ['New user sessions', t.newUserSessionsPct.toFixed(2) + '%', fmt(t.newUserSessions) + ' sessions'],
+      ['Returning user sessions', t.returningUserSessionsPct.toFixed(2) + '%', fmt(t.returningUserSessions) + ' sessions'],
+      ['Dead clicks', t.deadClicksPct.toFixed(2) + '%', fmt(t.deadClicksSessions) + ' sessions'],
+      ['Rage clicks', t.rageClicksPct.toFixed(0) + '%', fmt(t.rageClicksSessions) + ' sessions'],
+      ['Excessive scrolling', t.excessiveScrollPct.toFixed(0) + '%', 'of sessions'],
+      ['Pages per session', t.pagesPerSession.toFixed(2), 'average'],
+      ['Sessions', fmt(t.sessions), fmt(t.botSessionsExcluded) + ' bot sessions excluded'],
+      ['Unique users', fmt(t.uniqueUsers), 'Dec 17, partial day']
+    ];
+    if (live && live.landingPages) {
+      live.landingPages.forEach(function(r){
+        if (r.url.indexOf('bingetime') >= 0 && r.avgScrollDepth !== null && r.avgScrollDepth !== undefined) items.push(['Average scroll depth', Number(r.avgScrollDepth).toFixed(1) + '%', live.window]);
+      });
+    }
+    document.getElementById('signals').innerHTML = items.map(function(i){
+      return '<div class="sig"><div class="k">' + i[0] + '</div><div class="v">' + i[1] + '</div><div class="s">' + i[2] + '</div></div>';
+    }).join('');
+  }
+
+  function renderMessenger(){
+    var m = D.messenger;
+    document.getElementById('msgStatus').textContent = m.status + ', as of ' + m.asOf;
+    document.getElementById('msgTimeline').innerHTML = m.notes.map(function(n){ return '<li><b>' + n.date + '</b><span>' + n.text + '</span></li>'; }).join('');
+  }
+
+  function renderSources(){
+    var live = D.clarityLive;
+    var clarityLine = live ? 'Live Clarity export for the last 3 days, pulled ' + live.pulledAt.replace('T',' ') + ' (UTC+8).' : 'Saved Clarity readings for campaign 263728 from Dec 17, 2026. These are the latest saved readings for your campaign.';
+    document.getElementById('sources').innerHTML =
+      '<div class="source"><b>Microsoft Clarity</b>' + clarityLine + ' Unique users, sessions, pages per session and behaviour signals for your landing pages.</div>' +
+      '<div class="source"><b>Your click export</b>The click file you shared on Dec 17, 2026 for Dec 16: ' + fmt(D.clickExport.clicks) + ' clicks and ' + fmt(D.clickExport.uniqueIps) + ' unique IP addresses. Used for referrers, devices, countries and hourly clicks. No IP addresses are shown on this page.</div>' +
+      '<div class="source"><b>CRM leads</b>' + D.leads.source + '</div>';
+  }
+
+  var notes = {
+    clarity: 'Clarity readings for your landing pages, Dec 16 and Dec 17, 2026.',
+    clicks: 'Your own click export for Dec 16, 2026, with hourly clicks, referrers, devices and countries.',
+    all: 'Every recorded reading for campaign 263728: Clarity on Dec 16 and 17, your Dec 16 click export, and CRM leads as of Dec 17.'
+  };
+
+  function setRange(r){
+    current = r;
+    document.querySelectorAll('.ranges button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.range === r ? 'true' : 'false'); });
+    document.getElementById('rangeNote').textContent = notes[r];
+    renderKpis();
+    renderTrend();
+  }
+
+  fetch('data/dashboard_data.json', { cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d){
+    D = d;
+    document.getElementById('updated').textContent = d.generatedAtLabel;
+    document.querySelectorAll('.ranges button').forEach(function(b){ b.addEventListener('click', function(){ setRange(b.dataset.range); }); });
+    setRange('clarity');
+    renderLP();
+    renderQuality();
+    renderSignals();
+    renderMessenger();
+    renderSources();
+    window.__dashboardReady = true;
+  }).catch(function(e){
+    document.getElementById('updated').textContent = 'Data could not be loaded';
+    window.__dashboardError = String(e);
+  });
+})();
+</script>
+</body>
+</html>

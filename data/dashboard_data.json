@@ -1,0 +1,295 @@
+{
+ "partner": "Ido",
+ "campaignId": "263728",
+ "landingPagesTracked": [
+  "https://onthego.cc/?campaignId=263728",
+  "https://bingetime.vip/trial2?campaignId=263728"
+ ],
+ "partnerReferrers": [
+  "linkbox.short.gy",
+  "src.searchzes.com"
+ ],
+ "messengerLink": "https://m.me/61552593223947",
+ "clarityReadings": {
+  "asOf": "Dec 17, 2026, about 21:46 (UTC+8)",
+  "source": "Microsoft Clarity readings for campaign 263728 shared by the On The Go team in the partner group, plus the Clarity screenshot filtered to Visited URL exactly https://bingetime.vip/trial2?campaignId=263728, Today.",
+  "last3Days": [
+   {
+    "lp": "https://onthego.cc/?campaignId=263728",
+    "uniqueUsers": 11987,
+    "window": "Last 3 days to Dec 17"
+   }
+  ],
+  "daily": [
+   {
+    "date": "2026-12-16",
+    "label": "Dec 16",
+    "lp": "https://bingetime.vip/trial2?campaignId=263728",
+    "uniqueUsers": 3345
+   },
+   {
+    "date": "2026-12-17",
+    "label": "Dec 17 (partial day)",
+    "lp": "https://bingetime.vip/trial2?campaignId=263728",
+    "uniqueUsers": 2956
+   }
+  ],
+  "screenshotToday": {
+   "date": "2026-12-17",
+   "filter": "Visited URL is exactly: https://bingetime.vip/trial2?campaignId=263728, Today",
+   "sessions": 3000,
+   "botSessionsExcluded": 16,
+   "pagesPerSession": 1.04,
+   "uniqueUsers": 2956,
+   "newUserSessions": 2765,
+   "newUserSessionsPct": 92.17,
+   "returningUserSessions": 235,
+   "returningUserSessionsPct": 7.83,
+   "rageClicksPct": 0,
+   "rageClicksSessions": 0,
+   "deadClicksPct": 0.13,
+   "deadClicksSessions": 4,
+   "excessiveScrollPct": 0
+  }
+ },
+ "leads": {
+  "asOf": "Dec 17, 2026",
+  "leadsAllTime": 2,
+  "convertedToClients": 0,
+  "source": "CRM lead count for your traffic reported by the On The Go team in the partner group on Dec 17, 2026: 2 leads in total, none converted to clients."
+ },
+ "messenger": {
+  "asOf": "Dec 21, 2026",
+  "status": "No conversations recorded yet",
+  "notes": [
+   {
+    "date": "Dec 17",
+    "text": "No new conversation on the direct Messenger link."
+   },
+   {
+    "date": "Dec 21",
+    "text": "No new message from the Messenger page provided."
+   },
+   {
+    "date": "Dec 23",
+    "text": "Partner said Messenger traffic will start that day."
+   }
+  ]
+ },
+ "clickExport": {
+  "source": "Click export shared by Ido in Ido - OTG LEADS on Dec 17, 2026 (file clicks_2026-12-16)",
+  "date": "2026-12-16",
+  "clicks": 6951,
+  "uniqueIps": 5404,
+  "uniqueClickIds": 6951,
+  "device": {
+   "mobile": 3839,
+   "desktop": 2590,
+   "tablet": 518,
+   "unknown": 4
+  },
+  "country": {
+   "US": 6921,
+   "CA": 10,
+   "RU": 2,
+   "CZ": 1,
+   "OM": 1,
+   "PK": 1,
+   "MD": 1,
+   "ZA": 1,
+   "NL": 1,
+   "TD": 1,
+   "GT": 1,
+   "CY": 1,
+   "BR": 1,
+   "KZ": 1,
+   "TR": 1,
+   "MX": 1,
+   "DE": 1,
+   "HU": 1,
+   "IN": 1,
+   "BO": 1,
+   "SE": 1
+  },
+  "referer": {
+   "https://linkbox.short.gy/": 6170,
+   "https://linkbox.short.gy/StreamBest": 476,
+   "No referrer recorded": 301,
+   "http://src.searchzes.com": 3,
+   "https://bing.com/": 1
+  },
+  "topStates": [
+   [
+    "Florida",
+    887
+   ],
+   [
+    "California",
+    741
+   ],
+   [
+    "New York",
+    532
+   ],
+   [
+    "Texas",
+    526
+   ],
+   [
+    "North Carolina",
+    331
+   ],
+   [
+    "Georgia",
+    247
+   ],
+   [
+    "Illinois",
+    237
+   ],
+   [
+    "Pennsylvania",
+    234
+   ],
+   [
+    "New Jersey",
+    221
+   ],
+   [
+    "Ohio",
+    213
+   ]
+  ],
+  "statesCount": 73,
+  "hourly": [
+   {
+    "hour": 0,
+    "clicks": 0,
+    "uniqueIps": 0
+   },
+   {
+    "hour": 1,
+    "clicks": 0,
+    "uniqueIps": 0
+   },
+   {
+    "hour": 2,
+    "clicks": 0,
+    "uniqueIps": 0
+   },
+   {
+    "hour": 3,
+    "clicks": 0,
+    "uniqueIps": 0
+   },
+   {
+    "hour": 4,
+    "clicks": 0,
+    "uniqueIps": 0
+   },
+   {
+    "hour": 5,
+    "clicks": 0,
+    "uniqueIps": 0
+   },
+   {
+    "hour": 6,
+    "clicks": 0,
+    "uniqueIps": 0
+   },
+   {
+    "hour": 7,
+    "clicks": 6,
+    "uniqueIps": 6
+   },
+   {
+    "hour": 8,
+    "clicks": 540,
+    "uniqueIps": 482
+   },
+   {
+    "hour": 9,
+    "clicks": 429,
+    "uniqueIps": 353
+   },
+   {
+    "hour": 10,
+    "clicks": 304,
+    "uniqueIps": 258
+   },
+   {
+    "hour": 11,
+    "clicks": 189,
+    "uniqueIps": 167
+   },
+   {
+    "hour": 12,
+    "clicks": 226,
+    "uniqueIps": 183
+   },
+   {
+    "hour": 13,
+    "clicks": 196,
+    "uniqueIps": 180
+   },
+   {
+    "hour": 14,
+    "clicks": 216,
+    "uniqueIps": 188
+   },
+   {
+    "hour": 15,
+    "clicks": 295,
+    "uniqueIps": 250
+   },
+   {
+    "hour": 16,
+    "clicks": 379,
+    "uniqueIps": 292
+   },
+   {
+    "hour": 17,
+    "clicks": 336,
+    "uniqueIps": 289
+   },
+   {
+    "hour": 18,
+    "clicks": 383,
+    "uniqueIps": 308
+   },
+   {
+    "hour": 19,
+    "clicks": 413,
+    "uniqueIps": 348
+   },
+   {
+    "hour": 20,
+    "clicks": 611,
+    "uniqueIps": 492
+   },
+   {
+    "hour": 21,
+    "clicks": 817,
+    "uniqueIps": 566
+   },
+   {
+    "hour": 22,
+    "clicks": 847,
+    "uniqueIps": 658
+   },
+   {
+    "hour": 23,
+    "clicks": 764,
+    "uniqueIps": 641
+   }
+  ],
+  "firstClick": "2026-12-16 07:57:56",
+  "lastClick": "2026-12-16 23:59:58"
+ },
+ "clarityLive": null,
+ "refreshStatus": {
+  "clarity": "Clarity token returned a project that is not OTG (0 of 1159 URL rows on onthego.cc or bingetime.vip). Response rejected and kept out of the dashboard."
+ },
+ "generatedAt": "2026-12-24T11:03+08:00",
+ "generatedAtLabel": "Dec 24, 2026 11:03 (UTC+8)"
+}
