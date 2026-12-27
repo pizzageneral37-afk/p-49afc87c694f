@@ -366,7 +366,7 @@ footer img{height:24px}
       html += kpi('Sessions, both landing pages', fmt(sum(rows, 'sessions')), winName[win] + ', Clarity', 'wide');
       html += kpi('Unique users, onthego.cc page', o ? fmt(o.uniqueUsers) : 'Not recorded', (o ? fmt(o.sessions) + ' sessions, ' : '') + wn);
       html += kpi('Unique users, bingetime trial page', b ? fmt(b.uniqueUsers) : 'Not recorded', (b ? fmt(b.sessions) + ' sessions, ' : '') + wn);
-      html += kpi('Leads, all time', fmt(l.leadsAllTime), 'CRM, as of ' + l.asOf + '. No newer lead count yet.', 'lime');
+      html += kpi('Leads, all time', fmt(l.leadsAllTime), 'CRM, as of ' + l.asOf + '', 'lime');
       html += kpi('Paid conversions', fmt(l.convertedToClients), 'Leads that became clients, as of ' + l.asOf, 'lime');
     }
     document.getElementById('kpis').innerHTML = html;
