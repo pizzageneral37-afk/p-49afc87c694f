@@ -291,18 +291,18 @@
   "lastClick": "2026-12-16 23:59:58"
  },
  "clarityLive": {
-  "pulledAt": "2026-12-27T21:07+08:00",
-  "pulledAtLabel": "Dec 27, 2026 21:07 (UTC+8)",
+  "pulledAt": "2026-12-28T09:07+08:00",
+  "pulledAtLabel": "Dec 28, 2026 09:07 (UTC+8)",
   "last3Days": {
    "onthego.cc": {
     "project": "onthego.cc",
     "landingPages": [
      {
       "url": "https://onthego.cc/?campaignId=263728",
-      "sessions": 889,
-      "botSessionsExcluded": 2,
-      "uniqueUsers": 884,
-      "pagesPerSession": 1.09,
+      "sessions": 1041,
+      "botSessionsExcluded": 3,
+      "uniqueUsers": 1032,
+      "pagesPerSession": 1.1,
       "activeTimeSec": 8,
       "totalTimeSec": 20,
       "avgScrollDepth": null,
@@ -320,25 +320,25 @@
     "landingPages": [
      {
       "url": "https://bingetime.vip/trial2?campaignId=263728",
-      "sessions": 8296,
-      "botSessionsExcluded": 12,
-      "uniqueUsers": 8015,
+      "sessions": 10915,
+      "botSessionsExcluded": 15,
+      "uniqueUsers": 10515,
       "pagesPerSession": 1.04,
       "activeTimeSec": 5,
-      "totalTimeSec": 68,
-      "avgScrollDepth": 14.37,
+      "totalTimeSec": 71,
+      "avgScrollDepth": 14.39,
       "deadClicks": {
-       "pct": 0.05,
-       "sessions": 4,
-       "count": 7
+       "pct": 0.25,
+       "sessions": 27,
+       "count": 44
       },
       "rageClicks": {
-       "pct": 0,
-       "sessions": 0,
-       "count": 0
+       "pct": 0.01,
+       "sessions": 1,
+       "count": 2
       },
       "quickBacks": {
-       "pct": 0.04,
+       "pct": 0.03,
        "sessions": 3,
        "count": 3
       },
@@ -348,7 +348,7 @@
        "count": 0
       },
       "scriptErrors": {
-       "pct": 0.31,
+       "pct": 0.24,
        "sessions": 26,
        "count": 26
       },
@@ -367,17 +367,17 @@
     "landingPages": [
      {
       "url": "https://onthego.cc/?campaignId=263728",
-      "sessions": 345,
-      "botSessionsExcluded": 2,
-      "uniqueUsers": 343,
-      "pagesPerSession": 1.09,
-      "activeTimeSec": 5,
-      "totalTimeSec": 15,
-      "avgScrollDepth": 14.19,
+      "sessions": 419,
+      "botSessionsExcluded": 3,
+      "uniqueUsers": 415,
+      "pagesPerSession": 1.11,
+      "activeTimeSec": 6,
+      "totalTimeSec": 23,
+      "avgScrollDepth": 15.12,
       "deadClicks": {
-       "pct": 1.45,
-       "sessions": 5,
-       "count": 7
+       "pct": 0.72,
+       "sessions": 3,
+       "count": 3
       },
       "rageClicks": {
        "pct": 0,
@@ -385,7 +385,7 @@
        "count": 0
       },
       "quickBacks": {
-       "pct": 0.58,
+       "pct": 0.48,
        "sessions": 2,
        "count": 2
       },
@@ -395,9 +395,9 @@
        "count": 0
       },
       "scriptErrors": {
-       "pct": 1.16,
-       "sessions": 4,
-       "count": 8
+       "pct": 0.72,
+       "sessions": 3,
+       "count": 6
       },
       "errorClicks": {
        "pct": 0,
@@ -412,27 +412,27 @@
     "landingPages": [
      {
       "url": "https://bingetime.vip/trial2?campaignId=263728",
-      "sessions": 3218,
-      "botSessionsExcluded": 9,
-      "uniqueUsers": 3174,
+      "sessions": 5375,
+      "botSessionsExcluded": 5,
+      "uniqueUsers": 5275,
       "pagesPerSession": 1.04,
       "activeTimeSec": 6,
       "totalTimeSec": 75,
-      "avgScrollDepth": 14.33,
+      "avgScrollDepth": 14.21,
       "deadClicks": {
-       "pct": 0.03,
-       "sessions": 1,
-       "count": 1
+       "pct": 0.47,
+       "sessions": 25,
+       "count": 39
       },
       "rageClicks": {
-       "pct": 0,
-       "sessions": 0,
-       "count": 0
+       "pct": 0.02,
+       "sessions": 1,
+       "count": 2
       },
       "quickBacks": {
-       "pct": 0,
-       "sessions": 0,
-       "count": 0
+       "pct": 0.02,
+       "sessions": 1,
+       "count": 1
       },
       "excessiveScroll": {
        "pct": 0,
@@ -440,12 +440,12 @@
        "count": 0
       },
       "scriptErrors": {
-       "pct": 0.31,
-       "sessions": 10,
-       "count": 10
+       "pct": 0.26,
+       "sessions": 14,
+       "count": 14
       },
       "errorClicks": {
-       "pct": 0.03,
+       "pct": 0.02,
        "sessions": 1,
        "count": 1
       }
@@ -454,6 +454,6 @@
    }
   }
  },
- "generatedAt": "2026-12-27T21:07+08:00",
- "generatedAtLabel": "Dec 27, 2026 21:07 (UTC+8)"
+ "generatedAt": "2026-12-28T09:07+08:00",
+ "generatedAtLabel": "Dec 28, 2026 09:07 (UTC+8)"
 }
