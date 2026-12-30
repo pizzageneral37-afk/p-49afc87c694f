@@ -291,25 +291,25 @@
   "lastClick": "2026-12-16 23:59:58"
  },
  "clarityLive": {
-  "pulledAt": "2026-12-29T21:06+08:00",
-  "pulledAtLabel": "Dec 29, 2026 21:06 (UTC+8)",
+  "pulledAt": "2026-12-30T09:03+08:00",
+  "pulledAtLabel": "Dec 30, 2026 09:03 (UTC+8)",
   "last3Days": {
    "onthego.cc": {
     "project": "onthego.cc",
     "landingPages": [
      {
       "url": "https://onthego.cc/?campaignId=263728",
-      "sessions": 702,
+      "sessions": 528,
       "botSessionsExcluded": 3,
-      "uniqueUsers": 693,
+      "uniqueUsers": 522,
       "pagesPerSession": 1.11,
       "activeTimeSec": 6,
-      "totalTimeSec": 20,
-      "avgScrollDepth": 15.3,
+      "totalTimeSec": 22,
+      "avgScrollDepth": 15.25,
       "deadClicks": {
-       "pct": 1.85,
-       "sessions": 13,
-       "count": 18
+       "pct": 1.7,
+       "sessions": 9,
+       "count": 12
       },
       "rageClicks": {
        "pct": 0,
@@ -317,7 +317,7 @@
        "count": 0
       },
       "quickBacks": {
-       "pct": 0.28,
+       "pct": 0.38,
        "sessions": 2,
        "count": 2
       },
@@ -327,9 +327,9 @@
        "count": 0
       },
       "scriptErrors": {
-       "pct": 0.71,
-       "sessions": 5,
-       "count": 10
+       "pct": 0.76,
+       "sessions": 4,
+       "count": 8
       },
       "errorClicks": {
        "pct": 0,
@@ -344,15 +344,15 @@
     "landingPages": [
      {
       "url": "https://bingetime.vip/trial2?campaignId=263728",
-      "sessions": 8526,
-      "botSessionsExcluded": 19,
-      "uniqueUsers": 8259,
+      "sessions": 7242,
+      "botSessionsExcluded": 11,
+      "uniqueUsers": 7039,
       "pagesPerSession": 1.05,
       "activeTimeSec": 6,
       "totalTimeSec": 74,
-      "avgScrollDepth": 14.58,
+      "avgScrollDepth": 14.67,
       "deadClicks": {
-       "pct": 0.38,
+       "pct": 0.44,
        "sessions": 32,
        "count": 50
       },
@@ -362,7 +362,7 @@
        "count": 2
       },
       "quickBacks": {
-       "pct": 0.05,
+       "pct": 0.06,
        "sessions": 4,
        "count": 4
       },
@@ -372,7 +372,7 @@
        "count": 0
       },
       "scriptErrors": {
-       "pct": 0.19,
+       "pct": 0.22,
        "sessions": 16,
        "count": 16
       },
@@ -391,13 +391,13 @@
     "landingPages": [
      {
       "url": "https://onthego.cc/?campaignId=263728",
-      "sessions": 4,
+      "sessions": 2,
       "botSessionsExcluded": 0,
-      "uniqueUsers": 4,
-      "pagesPerSession": 2,
-      "activeTimeSec": 4,
-      "totalTimeSec": 11,
-      "avgScrollDepth": 23,
+      "uniqueUsers": 2,
+      "pagesPerSession": 1.5,
+      "activeTimeSec": 2,
+      "totalTimeSec": 5,
+      "avgScrollDepth": 7.67,
       "deadClicks": {
        "pct": 0,
        "sessions": 0,
@@ -436,13 +436,13 @@
     "landingPages": [
      {
       "url": "https://bingetime.vip/trial2?campaignId=263728",
-      "sessions": 116,
+      "sessions": 74,
       "botSessionsExcluded": 0,
-      "uniqueUsers": 111,
-      "pagesPerSession": 1.09,
+      "uniqueUsers": 66,
+      "pagesPerSession": 1.14,
       "activeTimeSec": 3,
-      "totalTimeSec": 22,
-      "avgScrollDepth": 28.15,
+      "totalTimeSec": 24,
+      "avgScrollDepth": 29.35,
       "deadClicks": {
        "pct": 0,
        "sessions": 0,
@@ -478,6 +478,6 @@
    }
   }
  },
- "generatedAt": "2026-12-29T21:06+08:00",
- "generatedAtLabel": "Dec 29, 2026 21:06 (UTC+8)"
+ "generatedAt": "2026-12-30T09:03+08:00",
+ "generatedAtLabel": "Dec 30, 2026 09:03 (UTC+8)"
 }
