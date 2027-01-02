@@ -291,8 +291,8 @@
   "lastClick": "2026-12-16 23:59:58"
  },
  "clarityLive": {
-  "pulledAt": "2027-01-01T21:04+08:00",
-  "pulledAtLabel": "Jan 01, 2027 21:04 (UTC+8)",
+  "pulledAt": "2027-01-02T08:58+08:00",
+  "pulledAtLabel": "Jan 02, 2027 08:58 (UTC+8)",
   "last3Days": {
    "onthego.cc": {
     "project": "onthego.cc",
@@ -320,13 +320,13 @@
     "landingPages": [
      {
       "url": "https://bingetime.vip/trial2?campaignId=263728",
-      "sessions": 154,
+      "sessions": 142,
       "botSessionsExcluded": 0,
-      "uniqueUsers": 129,
-      "pagesPerSession": 1.12,
+      "uniqueUsers": 120,
+      "pagesPerSession": 1.13,
       "activeTimeSec": 1,
-      "totalTimeSec": 7,
-      "avgScrollDepth": 25.18,
+      "totalTimeSec": 6,
+      "avgScrollDepth": 23.01,
       "deadClicks": {
        "pct": 0,
        "sessions": 0,
@@ -338,7 +338,7 @@
        "count": 0
       },
       "quickBacks": {
-       "pct": 0.65,
+       "pct": 0.7,
        "sessions": 1,
        "count": 1
       },
@@ -348,7 +348,7 @@
        "count": 0
       },
       "scriptErrors": {
-       "pct": 0.65,
+       "pct": 0.7,
        "sessions": 1,
        "count": 1
       },
@@ -371,13 +371,13 @@
     "landingPages": [
      {
       "url": "https://bingetime.vip/trial2?campaignId=263728",
-      "sessions": 53,
+      "sessions": 51,
       "botSessionsExcluded": 0,
-      "uniqueUsers": 46,
-      "pagesPerSession": 1.13,
-      "activeTimeSec": 0,
-      "totalTimeSec": 6,
-      "avgScrollDepth": 24.47,
+      "uniqueUsers": 44,
+      "pagesPerSession": 1.18,
+      "activeTimeSec": 1,
+      "totalTimeSec": 7,
+      "avgScrollDepth": 18.8,
       "deadClicks": {
        "pct": 0,
        "sessions": 0,
@@ -389,7 +389,7 @@
        "count": 0
       },
       "quickBacks": {
-       "pct": 1.89,
+       "pct": 1.96,
        "sessions": 1,
        "count": 1
       },
@@ -413,6 +413,6 @@
    }
   }
  },
- "generatedAt": "2027-01-01T21:04+08:00",
- "generatedAtLabel": "Jan 01, 2027 21:04 (UTC+8)"
+ "generatedAt": "2027-01-02T08:58+08:00",
+ "generatedAtLabel": "Jan 02, 2027 08:58 (UTC+8)"
 }
